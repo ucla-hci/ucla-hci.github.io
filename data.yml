@@ -19,10 +19,10 @@ team:
     url: https://www.linkedin.com/in/jiarui-cui-92b949263
   - name: Serena Chang
     role: Undergrad Researcher
-    expertise: UX Engineer
-    img: minion.jpg
-    imgalt: purple.jpeg
-    url: https://www.linkedin.com/in/serena-chang-878005245/
+    expertise: Human-Centered AI
+    img: serena-normal.png
+    imgalt: serena-funny.png
+    url: https://www.linkedin.com/in/serena-chang-878005245
   - name: Kat Limqueco
     role: Research Intern
     expertise: Human-Centered AI
