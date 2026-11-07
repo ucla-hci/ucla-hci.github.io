@@ -77,6 +77,11 @@ alumni:
     expertise: Generative AI
     img: Noyan_n.jpg
     imgalt: Noyan_f.jpg
+  - name: Benjamin Garcia
+    role: Undergrad Researcher
+    expertise: HCI for Science
+    img: minion.jpg
+    imgalt: purple.jpeg
   - name: WenFan Wang
     role: Visiting Scholar
     expertise: AI Creativity Support
