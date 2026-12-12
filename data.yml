@@ -326,6 +326,32 @@ alumni:
     img: Joseph-s.JPG
     imgalt: Joseph-f.JPG
 projects:
+  - name: HALO
+    title: "HALO: Interactive Co-abductive Reasoning in Hypothesis Generation for Scientific Discovery"
+    authors:
+      - Youngseung Jeon, UCLA HCI Research
+      - Kat Limqueco, UCLA HCI Research
+      - JiaSyuan Chang, UCLA HCI Research
+      - Xiang 'Anthony' Chen, UCLA HCI Research
+    pubs: UIST 2026
+    img: t_halo.jpg
+    videoFile: assets/media/halo/halo.mp4
+    videoPoster: assets/media/halo/poster.jpg
+    images:
+      - assets/media/halo/01_HALO_overview.webp
+      - assets/media/halo/02_HALO_interface.webp
+      - assets/media/halo/03_HALO_stage1-2_clusters_and_strategies.webp
+      - assets/media/halo/04_HALO_stage3_multi-strategy_synthesis.webp
+      - assets/media/halo/05_HALO_pipeline.webp
+      - assets/media/halo/06_MolStrategy_tabs.webp
+      - assets/media/halo/07_key_terms_ligand_optimization.webp
+      - assets/media/halo/08_compound_generation_pipeline.webp
+      - assets/media/halo/09_study_tasks.webp
+    abstract: "Scientific discovery is essential yet inefficient, primarily because generating hypotheses within a vast search space hinders breakthroughs. While current AI systems assist in generating new hypothesis candidates, they lack interactive support for the reasoning process by which users develop these outputs into promising hypotheses, resulting in surface-level hypotheses. To address this issue, we present co-abduction, a human-AI collaborative framework for abductive reasoning in scientific hypothesis generation. To operationalize co-abduction, we build HALO, a human–AI collaborative system for molecular hypothesis generation in drug discovery, enabling improved candidate clustering, strategy identification, and multi-strategy synthesis. In expert studies involving 10 medicinal chemists, HALO significantly facilitated abductive reasoning for hypothesis generation—efficient candidate observation, systematic strategy identification, and coherent multi-strategy composition—and enabled participants to produce higher-quality, more diverse candidate molecules."
+    paperUrl: https://doi.org/10.1145/3830398.3830566
+    thumbnail: uist2026_halo_thumbnail.jpg
+    bibtex: "@inproceedings{jeon2026halo,<br>&nbsp; &nbsp; &nbsp; &nbsp;title={HALO: Interactive Co-abductive Reasoning in Hypothesis Generation for Scientific Discovery},<br>&nbsp; &nbsp; &nbsp; &nbsp;author={Jeon, Youngseung and Limqueco, Kat and Chang, JiaSyuan and Chen, Xiang'Anthony},<br>&nbsp; &nbsp; &nbsp; &nbsp;booktitle={Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology},<br>&nbsp; &nbsp; &nbsp; &nbsp;pages={1--20},<br>&nbsp; &nbsp; &nbsp; &nbsp;year={2026}<br>}"
+    citation: "Youngseung Jeon, Kat Limqueco, JiaSyuan Chang, and Xiang 'Anthony' Chen. 2026. HALO: Interactive Co-abductive Reasoning in Hypothesis Generation for Scientific Discovery. In Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology (UIST '26). Association for Computing Machinery, New York, NY, USA, 1–20. https://doi.org/10.1145/3830398.3830566"
   - name: OOPrompt
     title: "OOPrompt: Reifying Intents into Structured Artifacts for Modular and Iterative Prompting"
     authors:
