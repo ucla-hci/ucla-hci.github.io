@@ -232,6 +232,38 @@ h1, h2, h3 { line-height: 1.25; font-weight: 700; }
 .authors { font-style: italic; color: var(--ink-soft); margin-bottom: 20px; }
 .overlay .media { margin: 20px 0; }
 .overlay .media iframe { max-width: 100%; border: 0; border-radius: 6px; }
+.overlay .media video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
+
+/* Self-hosted image slideshow */
+.slideshow { position: relative; outline: none; }
+.slideshow:focus-visible { box-shadow: 0 0 0 3px var(--accent); border-radius: 6px; }
+.slideshow .track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 6px;
+  background: #f4f4f4;
+}
+.slideshow .track::-webkit-scrollbar { display: none; }
+.slideshow .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.slideshow .slide img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+.slideshow figcaption { padding: 8px 12px; font-size: .9rem; color: var(--ink-soft); }
+.slideshow .prev, .slideshow .next {
+  position: absolute;
+  top: calc(50% - 36px);
+  width: 40px; height: 40px;
+  border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: var(--ink);
+  font-size: 1.8rem; line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+.slideshow .prev { left: 10px; }
+.slideshow .next { right: 10px; }
+.slideshow .prev:hover, .slideshow .next:hover { background: #fff; }
+.slideshow .count { position: absolute; right: 12px; bottom: 8px; font-size: .85rem; color: var(--muted); }
 
 /* Publication + BibTeX block */
 .pub {

@@ -980,6 +980,8 @@
       overlays.forEach(function (o) {
         var open = o.id === id;
         if (open) anyOpen = true;
+        // A hidden (display:none) overlay keeps playing its video; stop it on close.
+        if (!open) o.querySelectorAll('video').forEach(function (v) { v.pause(); });
         var slot = o.querySelector('.media-slot');
         var tpl = o.querySelector('template.media-tpl');
         if (open && tpl && slot && !slot.dataset.loaded) {
@@ -1019,6 +1021,29 @@
     });
     window.addEventListener('hashchange', sync);
     sync();
+
+    // Self-hosted slideshow: a horizontal scroll-snap track (swipe/trackpad work
+    // natively); buttons and arrow keys scroll one slide; the counter follows.
+    function step(show, dir) {
+      var t = show.querySelector('.track');
+      t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.slideshow .prev, .slideshow .next');
+      if (b) step(b.closest('.slideshow'), b.classList.contains('next') ? 1 : -1);
+    });
+    document.addEventListener('keydown', function (e) {
+      var show = e.target.closest && e.target.closest('.slideshow');
+      if (!show || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      step(show, e.key === 'ArrowRight' ? 1 : -1);
+    });
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (!t.classList || !t.classList.contains('track')) return;
+      var n = t.children.length, i = Math.round(t.scrollLeft / t.clientWidth) + 1;
+      t.parentNode.querySelector('.count').textContent = Math.min(i, n) + ' / ' + n;
+    }, true);
   })();
   </script>
 </body>

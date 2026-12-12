@@ -154,6 +154,11 @@ def render_team(data):
 # projects
 # --------------------------------------------------------------------------- #
 def video_embed(project):
+    # Self-hosted file (repo path or full URL) takes precedence over Vimeo/YouTube.
+    if project.get("videoFile"):
+        poster = f' poster="{attr(project["videoPoster"])}"' if project.get("videoPoster") else ""
+        return (f'<div class="media"><video controls preload="metadata" playsinline{poster}>'
+                f'<source src="{attr(project["videoFile"])}" type="video/mp4"></video></div>')
     vid = project.get("video")
     if not vid:
         return ""
@@ -167,7 +172,29 @@ def video_embed(project):
             f'allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>')
 
 
+def image_caption(path):
+    # "assets/media/halo/03_HALO_stage1-2_clusters.webp" -> "HALO stage1-2 clusters"
+    stem = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    return re.sub(r"^\d+[_-]", "", stem).replace("_", " ")
+
+
+def slideshow(images):
+    n = len(images)
+    slides = "".join(
+        f'<figure class="slide"><img src="{attr(src)}" alt="{attr(image_caption(src))}" loading="lazy">'
+        f'<figcaption>{html.escape(image_caption(src))}</figcaption></figure>'
+        for src in images)
+    return (f'<div class="media slideshow" tabindex="0" aria-roledescription="carousel" aria-label="Project images">'
+            f'<div class="track">{slides}</div>'
+            f'<button class="prev" type="button" aria-label="Previous image">&#8249;</button>'
+            f'<button class="next" type="button" aria-label="Next image">&#8250;</button>'
+            f'<div class="count" aria-live="polite">1 / {n}</div></div>')
+
+
 def album_embed(project):
+    # Self-hosted images take precedence over Flickr.
+    if project.get("images"):
+        return slideshow(project["images"])
     if project.get("albumEmbedCode"):
         # keep the Flickr thumbnail link; drop the auto-embed <script> (no 3rd-party JS)
         code = re.sub(r"<script.*?</script>", "", project["albumEmbedCode"], flags=re.S)
@@ -237,6 +264,8 @@ OVERLAY_JS = """
       overlays.forEach(function (o) {
         var open = o.id === id;
         if (open) anyOpen = true;
+        // A hidden (display:none) overlay keeps playing its video; stop it on close.
+        if (!open) o.querySelectorAll('video').forEach(function (v) { v.pause(); });
         var slot = o.querySelector('.media-slot');
         var tpl = o.querySelector('template.media-tpl');
         if (open && tpl && slot && !slot.dataset.loaded) {
@@ -276,6 +305,29 @@ OVERLAY_JS = """
     });
     window.addEventListener('hashchange', sync);
     sync();
+
+    // Self-hosted slideshow: a horizontal scroll-snap track (swipe/trackpad work
+    // natively); buttons and arrow keys scroll one slide; the counter follows.
+    function step(show, dir) {
+      var t = show.querySelector('.track');
+      t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.slideshow .prev, .slideshow .next');
+      if (b) step(b.closest('.slideshow'), b.classList.contains('next') ? 1 : -1);
+    });
+    document.addEventListener('keydown', function (e) {
+      var show = e.target.closest && e.target.closest('.slideshow');
+      if (!show || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      step(show, e.key === 'ArrowRight' ? 1 : -1);
+    });
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (!t.classList || !t.classList.contains('track')) return;
+      var n = t.children.length, i = Math.round(t.scrollLeft / t.clientWidth) + 1;
+      t.parentNode.querySelector('.count').textContent = Math.min(i, n) + ' / ' + n;
+    }, true);
   })();
   </script>
 """

@@ -88,25 +88,36 @@ pix.save(f"assets/<thumbnail_filename>")
 print("Saved assets/<thumbnail_filename>")
 ```
 
-## Step 5 — Download video to scratchpad
+## Step 5 — Video → compressed, self-hosted in `assets/media/<name_slug>/`
+
+New projects host video and images in the repo (served by GitHub Pages) instead of Vimeo/Flickr.
+Download the original video to the scratchpad (gdown, or the local Drive copy — see Notes), then:
 
 ```bash
-SCRATCH="/private/tmp/claude-502/-Users-prof-biu-dev-ucla-hci-github-io/4aaee75b-aadb-4741-8d52-5c00fefebf94/scratchpad"
-gdown "https://drive.google.com/uc?id=<VIDEO_ID>" \
-  -O "${SCRATCH}/<name_slug>_video"```
+M="assets/media/<name_slug>"; mkdir -p "$M"
+ffmpeg -v error -y -i "<downloaded video>" -vf scale=-2:720 -c:v libx264 -crf 26 -preset slow \
+  -c:a aac -b:a 96k -movflags +faststart "$M/<name_slug>.mp4"
+ffmpeg -v error -y -ss 5 -i "$M/<name_slug>.mp4" -frames:v 1 -q:v 4 "$M/poster.jpg"
+ls -la "$M"
+```
 
-If the video URL is a folder, skip and note it. Tell the user the file path so they can upload to Vimeo.
+Report the compressed size. GitHub rejects files over 100 MB; if the mp4 is over ~25 MB, tell the
+user and suggest a higher CRF (28–30) before committing — every committed file stays in git history.
 
-## Step 6 — Download images to scratchpad
+## Step 6 — Images → WebP, self-hosted in `assets/media/<name_slug>/`
 
-The Images URL is typically a Google Drive folder:
+The Images upload is a zip, a single file, or a Drive folder. Get the images into the scratchpad
+(unzip if needed), then convert each to WebP, 1600 px wide max:
 
 ```bash
-SCRATCH="/private/tmp/claude-502/-Users-prof-biu-dev-ucla-hci-github-io/4aaee75b-aadb-4741-8d52-5c00fefebf94/scratchpad"
-gdown --folder "https://drive.google.com/drive/folders/<IMAGES_ID>" \
-  -O "${SCRATCH}/<name_slug>_images/"```
+for f in <image files>; do
+  cwebp -quiet -q 80 -resize 1600 0 "$f" -o "$M/$(basename "${f%.*}").webp"
+done
+```
 
-If it's a single file (non-folder), use the same `gdown uc?id=` form. Tell the user the folder path so they can upload to Flickr.
+Keep the submitted file names: the slideshow caption is the file name minus any leading `NN_`
+and with `_` → space (e.g. `03_HALO_stage1-2_clusters.webp` → "HALO stage1-2 clusters").
+Order the `images:` list by file name.
 
 ## Step 7 — Convert BibTeX to HTML
 
@@ -150,10 +161,10 @@ new_entry = {
     'paperUrl': row.get('arXiv link') or 'TODO_ADD_PAPER_URL',
     'bibtex': bibtex_html,
     'citation': citation_text,
-    # Leave these for manual entry after uploading:
-    'video': 'TODO_ADD_VIMEO_ID',
-    'videoSite': 'vimeo',
-    'albumEmbedCode': 'TODO_ADD_FLICKR_EMBED',
+    # Self-hosted media (Steps 5–6); paths are site-relative or full URLs:
+    'videoFile': f'assets/media/{name_slug}/{name_slug}.mp4',
+    'videoPoster': f'assets/media/{name_slug}/poster.jpg',
+    'images': sorted(f'assets/media/{name_slug}/{f}' for f in webp_files),
 }
 
 data['projects'].insert(0, new_entry)
@@ -169,17 +180,22 @@ with open('data.yml', 'w') as f:
 After completing all steps, tell the user:
 
 1. Which files were saved to `assets/`: thumbnail image, paper snapshot
-2. Where the video was downloaded (scratchpad path) → **upload to Vimeo, then set `video:` field**
-3. Where the images were downloaded (scratchpad path) → **upload to Flickr, then set `albumEmbedCode:` field**
+2. What was saved to `assets/media/<name_slug>/` and its total size (`du -sh`)
+3. Run `python3 build.py`, open `index.html#<slug>` locally, and confirm the video plays and the
+   slideshow steps through. Note: `python3 -m http.server` ignores Range requests, so seeking
+   fails locally; GitHub Pages supports them (returns 206).
 4. Which fields in the new data.yml entry still need manual completion:
-   - `video` (Vimeo ID)
-   - `albumEmbedCode` (Flickr embed code)
    - `citation` (if auto-generated, confirm it's correct)
    - `paperUrl` (if no arXiv/DOI link was in the CSV)
 
 ## Notes
 
 - If any Download step fails (auth wall, large file), note it and continue with the rest — don't abort.
-- If `video` or `images` fields are empty in the CSV, omit the corresponding fields from the data.yml entry rather than adding TODO placeholders.
+- Form uploads are usually not link-shared, so gdown fails. They sync locally under
+  `~/Library/CloudStorage/GoogleDrive-xac@g.ucla.edu/My Drive/research/_meta/Meta data and data of your research project (File responses)/`
+  in subfolders `Thumbnail image`, `Paper`, `Full video`, `Images` (each `… (File responses)`), named `<original> - <submitter>.<ext>`. Copy from there.
+- The live form responses are in the Google Sheet `1YvIXjA-bhpoYuP50ym3PbDC6GHPJm_FVRMOUb4KOAjY` (tab "Form Responses 1"); `zandbox/submitted-data.csv` is a stale export.
+- If `video` or `images` fields are empty in the submission, omit the corresponding fields from the data.yml entry rather than adding TODO placeholders.
+- Older projects still use `video`/`videoSite` (Vimeo) and `albumEmbedCode` (Flickr); `build.py` falls back to those when `videoFile`/`images` are absent.
 - The `img` field is the project card icon shown on the homepage; `thumbnail` is a screenshot of the paper's first page shown in the project detail view.
 - Keep the data.yml entry order consistent with existing entries (all string values quoted if they contain colons or special chars).
