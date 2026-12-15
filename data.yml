@@ -326,6 +326,22 @@ alumni:
     img: Joseph-s.JPG
     imgalt: Joseph-f.JPG
 projects:
+  - name: A3I
+    title: "Structuring Early Design of AI-Infused Information-Intensive Applications"
+    authors:
+      - Xiang 'Anthony' Chen, UCLA HCI Research
+    pubs: HMI 2026
+    img: t_a3i.jpg
+    images:
+      - assets/media/a3i/01_A3I_framework.webp
+      - assets/media/a3i/02_A3I_workbook_slides.webp
+      - assets/media/a3i/03_completed_workbook_pages.webp
+      - assets/media/a3i/04_course_project_prototypes.webp
+    abstract: "AI holds the promise of augmenting a wide range of knowledge workers' tasks, many of which involve collecting, organizing, interpreting, comparing, transforming, and acting on domain-specific information. Designing such AI-infused information-intensive applications (A3I) is difficult in the early, divergent stage because designers must decide what role AI should play, where AI should enter a human information-processing workflow, and how initiative should be divided between people and AI. Existing human-AI guidelines and pattern collections provide important support, but they do not necessarily offer a systematic way to surface and compare these early design possibilities before teams commit to an interaction direction. We contribute A3I: a conceptual framework and workbook for structuring early-stage design exploration of AI-infused information-intensive applications. The framework organizes exploration around two design questions. First, what can an AI system do to help a human process information? We distinguish sense-making (via a hierarchic view and filters) from decision-making (using predictive and/or generative AI). Second, when and how should AI be invoked as a human processes information? We consider AI automation (revealing findings upfront or in due course) and mixed initiative (AI acting reactively and/or proactively). We operationalized the framework as the A3I Workbook and conducted a formative, three-part evaluation: (i) deployment in graduate-level course projects (25 students across nine teams); (ii) expert interviews with three industrial researchers; and (iii) a week-long design exercise with seven UX designers in industry. Findings document how participants interpreted and used the workbook, including reported value in structuring thought and noticing previously implicit design dimensions, as well as interpretive difficulties around hierarchy. We discuss lessons for translating HCI theory into actionable design scaffolds and clarify the limits of our evidence, including the need for future comparative and longitudinal studies."
+    paperUrl: https://www.sciltp.com/journals/hmi/articles/2610005396
+    thumbnail: hmi2026_a3i_thumbnail.jpg
+    bibtex: "@article{chen2026a3i,<br>&nbsp; &nbsp; &nbsp; &nbsp;title={Structuring Early Design of AI-Infused Information-Intensive Applications},<br>&nbsp; &nbsp; &nbsp; &nbsp;author={Chen, Xiang 'Anthony'},<br>&nbsp; &nbsp; &nbsp; &nbsp;journal={Human-Machine Interaction},<br>&nbsp; &nbsp; &nbsp; &nbsp;volume={1},<br>&nbsp; &nbsp; &nbsp; &nbsp;number={1},<br>&nbsp; &nbsp; &nbsp; &nbsp;pages={5},<br>&nbsp; &nbsp; &nbsp; &nbsp;year={2026},<br>&nbsp; &nbsp; &nbsp; &nbsp;url={https://www.sciltp.com/journals/hmi/articles/2610005396}<br>}"
+    citation: "Xiang 'Anthony' Chen. 2026. Structuring Early Design of AI-Infused Information-Intensive Applications. Human-Machine Interaction 1, 1 (2026), 5. https://www.sciltp.com/journals/hmi/articles/2610005396"
   - name: HALO
     title: "HALO: Interactive Co-abductive Reasoning in Hypothesis Generation for Scientific Discovery"
     authors:
